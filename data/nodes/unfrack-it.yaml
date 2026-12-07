@@ -33,3 +33,6 @@ uses:
 active:
   from: 2023-05
 lastVerified: 2026-10-21
+brand:
+  color: "#2ea9e2"
+  source: https://unfrack.it/
