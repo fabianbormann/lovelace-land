@@ -51,15 +51,26 @@ onchain:
     - c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad
     - e319d8e6629ff7991c8ae4f8aec2e0f10463ebdf29b57d26d34914f6
   source: https://moneta.global/developers/
-  note: Transactions in which USDM changes holder, or is minted or burned, count
+  note: 'Transactions in which USDM changes holder, or is minted or burned, count
     through its policy c48cbb3d (the USDM token and its CIP-68 reference token);
     USDM that only rides along in a change output does not. Counting every
     transaction that touches USDM instead gives 288,301 up to 23 July 2025, in
     line with the ~290,000 in the STORM Partners on-chain impact study.
     The scripts add issuance - the minting policy documented by Moneta, plus the
     token counter and two USDM scripts from the Yaci Store dApp registry, CRFA
-    and Eternl.
-lastVerified: 2026-10-26
+    and Eternl. Oracle (checked on-chain 2026-12-18): up to April 2026 some USDM
+    mints read a reference UTxO holding tokens "C3RA"/"C3AS" of policy e7d54c2f...
+    (e.g. tx 4be6acf9...#1). From 8 May 2026, after Charli3 stopped, mints read
+    instead a "USDM_ORACLE" token (policy 59607e56...) at
+    addr1w9vkqljkfaukksnwz032m543em99yazsn74776ss6gm8l6g0tqes7 in UTxO
+    3bdb452e...#0, created the same day as the new minting reference script
+    35dbed95... and paying change to the same wallet (aa0d0083...). Its inline
+    datum keeps the Charli3 price-feed shape {0: value, 1: created, 2: expires}
+    with value 100,000,000,000,000 (100M USDM at 6 decimals), created
+    2026-05-07 and valid until 2076; it has never been updated. No USDM mint
+    runs the Pyth withdraw script 4949403e... or reads the Pyth state UTxO, so
+    no road to Pyth is drawn.'
+lastVerified: 2026-12-18
 brand:
   color: "#6cfbce"
   source: https://moneta.global/manifest.json
