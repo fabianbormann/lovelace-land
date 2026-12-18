@@ -1,13 +1,16 @@
 id: djed
 name: Djed
 district: products
-description: Over-collateralized algorithmic stablecoin on Cardano (DJED, with
+description: 'Over-collateralized algorithmic stablecoin on Cardano (DJED, with
   reserve coin SHEN), developed by COTI with Input Output and launched in
-  January 2023.
+  January 2023. COTI is winding it down: "DJED and SHEN services will wind
+  down on December 31, 2026, at 11:59pm UTC", as they "are no longer in active
+  use"; holders redeem to ADA at djed.xyz (https://t.me/cotichannel/3266,
+  November 2026).'
 maintainer: COTI
 links:
   website: https://djed.xyz
-status: active
+status: deprecated
 primarySector: defi
 uses:
   - target: plinth
@@ -46,4 +49,7 @@ onchain:
     policy are deliberately excluded because their transactions are price-feed
     updates, not usage (the new oracle alone has ~3.5k tx/month). No Djed
     activity between 2024-08-08 and 2024-12-16 (contract migration).
-lastVerified: 2026-10-26
+active:
+  from: 2023-01
+  until: 2026-12
+lastVerified: 2026-12-18

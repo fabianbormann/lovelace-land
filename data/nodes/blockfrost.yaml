@@ -1,7 +1,7 @@
 id: blockfrost
 name: "Blockfrost"
 district: api-providers
-description: "A hosted Cardano API-as-a-service (REST, IPFS) with official SDKs in many languages. Its backend is open source as blockfrost-backend-ryo and reads chain data from cardano-db-sync."
+description: "A hosted Cardano API-as-a-service (REST, IPFS) with official SDKs in many languages. Its backend is open source as blockfrost-backend-ryo and reads chain data from cardano-db-sync. In maintenance mode since 1 December 2026 because its community-ownership mandate did not come together: Preview closed on 15 December, Preprod and IPFS close on 30 December and the mainnet API on 31 January 2027 (https://blog.blockfrost.io/blockfrost-is-shutting-down/)."
 maintainer: "Blockfrost.io"
 links:
   website: https://blockfrost.io
@@ -14,7 +14,7 @@ packages:
     name: "blockfrost-python"
   - ecosystem: cargo
     name: "blockfrost"
-status: active
+status: maintenance
 primarySector: null
 uses:
   - target: cardano-db-sync
@@ -33,4 +33,4 @@ uses:
         kind: docs
         retrieved: 2026-10-20
         note: "blockfrost-backend, cardano-node, cardano-db-sync and postgresql on the same machine"
-lastVerified: 2026-10-20
+lastVerified: 2026-12-18

@@ -1,7 +1,7 @@
 id: open-djed
 name: Open DJED
 district: products
-description: Open-source, community-built alternative front end for minting and burning DJED and SHEN, created by Artifi Labs by reverse-engineering the original COTI app.
+description: Open-source, community-built alternative front end for minting and burning DJED and SHEN, created by Artifi Labs by reverse-engineering the original COTI app. COTI winds DJED and SHEN down on 31 December 2026 (https://t.me/cotichannel/3266).
 maintainer: Artifi Labs
 links:
   repo: https://github.com/artifi-labs/open-djed
@@ -41,4 +41,4 @@ uses:
         kind: docs
         retrieved: 2026-10-20
         note: '"a transparent, community-driven web application for interacting with the DJED algorithmic stablecoin protocol on Cardano"'
-lastVerified: 2026-10-20
+lastVerified: 2026-12-18
