@@ -1,16 +1,19 @@
 id: charli3
 name: Charli3
 district: oracles
-description: Decentralized oracle network for Cardano offering push-based price
+description: Cardano oracle network (2021-2026) that offered push-based price
   feeds and an on-demand (pull) "ODV" multisig oracle whose node operators
-  aggregate and sign price data that is verified on-chain. Also runs a Substrate
-  partner-chain variant for oracle aggregation.
+  aggregated and signed price data verified on-chain. Ceased operations in May
+  2026 when its funding ran out; it no longer runs feeds, nodes or the hosted
+  Token Data API, and its contracts, SDKs and node software stay public but
+  unsupported. Its oracle partner chain never reached production
+  (https://charli3.io/).
 maintainer: Charli3
 links:
   website: https://charli3.io
   repo: https://github.com/Charli3-Official/charli3-pull-oracle-contracts
   docs: https://docs.charli3.io
-status: active
+status: deprecated
 primarySector: null
 uses:
   - target: aiken
@@ -76,9 +79,15 @@ onchain:
     - e647c49dc3cf8479304775c8333d4545d52deebed2293409f822ce50
     - ecd8548af2a121a652727da169f86fd7b43b4b3b698b8895ba956c50
   source: https://docs.charli3.io/oracles/resources/networks/mainnet
-  note: Push-oracle feed validators and feed-NFT policies documented on the
+  note: 'Push-oracle feed validators and feed-NFT policies documented on the
     Charli3 mainnet networks page, plus older feed scripts from Yaci Store dApp
     registry, CRFA and Eternl. All documented feed validators stop updating in
     early June 2026 (last tx 2026-06-05); no mainnet addresses for the newer ODV
-    pull oracle are published, so Sept 2026 = 0.
-lastVerified: 2026-10-20
+    pull oracle are published. Charli3 ceased operations in May 2026
+    (https://charli3.io/, retrieved 2026-12-18: "Charli3 no longer operates
+    oracle feeds, runs nodes, or offers commercial services"), so the active
+    window ends with its last feed update in June 2026.'
+active:
+  from: 2021-09
+  until: 2026-06
+lastVerified: 2026-12-18
