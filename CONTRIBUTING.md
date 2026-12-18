@@ -120,6 +120,8 @@ uses:
 - `reported`: a credible third party, such as news, someone else's talk or an ecosystem report. Drawn as a dashed road.
 - `inferred`: plausible but not stated anywhere, for example GitHub activity that points to a company without naming it. Hidden unless a visitor turns on "Show rumors".
 
+**When a road ends:** if the dependency stopped, for example because the target shut down or the project replaced it, keep the road and add `until: 2026-04`, the last month it held, with a source for the end among its evidence. After that month the road carries no traffic, so the map's history stays right while today's island no longer counts it.
+
 **What doesn't count as a road:**
 - test-only or development dependencies;
 - optional plugins that are off by default;
