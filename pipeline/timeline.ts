@@ -127,12 +127,19 @@ export function computeTimeline(graph: Graph, activity: Activity, months: string
   }
 
   // 2. Monthly traffic over each customer's (non-rumor) closure
-  const closures = customerClosures(graph, { includeInferred: false });
+  // roads may have ended, so each month has its own closures; most months share them
+  const closureCache = new Map<string, ReturnType<typeof customerClosures>>();
+  const endedBy = (m: string) => graph.edges.filter((e) => e.until && e.until < m).map((e) => e.id).join(',');
+  const closuresFor = (m: string) => {
+    const key = endedBy(m);
+    if (!closureCache.has(key)) closureCache.set(key, customerClosures(graph, { includeInferred: false, month: m }));
+    return closureCache.get(key)!;
+  };
   const edgeIndex = new Map(graph.edges.map((e, i) => [e.id, i] as const));
   const edges = graph.edges.map(() => months.map(() => 0));
   const nodeTraffic = new Map(nodes.map((n) => [n.id, months.map(() => 0)] as const));
   months.forEach((_, i) => {
-    const t = trafficFromWeights(graph, closures, (id) => customerTl[id].w[i]);
+    const t = trafficFromWeights(graph, closuresFor(months[i]), (id) => customerTl[id].w[i]);
     for (const [id, v] of t.edge) edges[edgeIndex.get(id)!][i] = round(v);
     for (const [id, v] of t.node) nodeTraffic.get(id)![i] = round(v);
   });

@@ -45,12 +45,18 @@ uses:
   - target: charli3
     relation: service
     confidence: reported
+    until: 2026-05
     evidence:
       - url: https://crypto.news/cardanos-defi-landscape-advances-with-launch-of-its-first-oracle-integrator/
         kind: article
         retrieved: 2026-10-20
         note: '"Liqwid, a top DeFi project on Cardano, has integrated Charli3" (April
           2023; current status unknown)'
+      - url: https://charli3.io/
+        kind: docs
+        retrieved: 2026-12-18
+        note: 'Charli3 "ceased operations in May 2026", so the road ends then at
+          the latest; Liqwid''s own oracle docs describe its own reporter and Pyth'
 onchain:
   scripts:
     - 02652a93b8327ba64b6c0bb8dfb11a76cbb333a3fbb4243ddc0859ac

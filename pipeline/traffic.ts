@@ -13,8 +13,14 @@ export interface Closure {
   edges: Set<string>;
 }
 
+export interface TrafficOptions {
+  includeInferred: boolean;
+  /** only roads that still held in this month (YYYY-MM); without it every road counts */
+  month?: string;
+}
+
 /** Everything each customer depends on, all the way down (each edge and node once). */
-export function customerClosures(graph: Graph, opts: { includeInferred: boolean }): Map<string, Closure> {
+export function customerClosures(graph: Graph, opts: TrafficOptions): Map<string, Closure> {
   const result = new Map<string, Closure>();
   for (const c of graph.data.customers) {
     const nodes = new Set<string>();
@@ -24,6 +30,7 @@ export function customerClosures(graph: Graph, opts: { includeInferred: boolean 
       const current = queue.shift()!;
       for (const e of graph.out.get(current) ?? []) {
         if (!opts.includeInferred && e.confidence === 'inferred') continue;
+        if (opts.month && e.until && e.until < opts.month) continue;
         edges.add(e.id);
         if (!nodes.has(e.to)) {
           nodes.add(e.to);
@@ -50,7 +57,7 @@ export function trafficFromWeights(graph: Graph, closures: Map<string, Closure>,
 }
 
 /** Each customer adds its stage weight once to every edge and node in its dependency closure. */
-export function computeTraffic(graph: Graph, opts: { includeInferred: boolean }): Traffic {
+export function computeTraffic(graph: Graph, opts: TrafficOptions): Traffic {
   const stage = new Map(graph.data.customers.map((c) => [c.id, STAGE_WEIGHT[c.stage]] as const));
   return trafficFromWeights(graph, customerClosures(graph, opts), (id) => stage.get(id)!);
 }

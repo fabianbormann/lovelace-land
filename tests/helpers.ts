@@ -14,7 +14,7 @@ import {
 
 const EVIDENCE = [{ url: 'https://example.org/evidence', kind: 'docs', retrieved: '2026-10-20' }];
 
-export type UseSpec = string | { target: string; confidence?: Confidence; relation?: Relation };
+export type UseSpec = string | { target: string; confidence?: Confidence; relation?: Relation; until?: string };
 
 const toUse = (u: UseSpec) =>
   typeof u === 'string'

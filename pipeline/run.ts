@@ -39,10 +39,11 @@ export function runPipeline(dataDir: string, lockText: string | null, generatedA
   for (const cycle of findCycles(graph))
     warnings.push(`${nodeFile(cycle[0])}: dependency cycle ${[...cycle, cycle[0]].join(' -> ')} (allowed, but check it is intended)`);
 
-  const traffic = computeTraffic(graph, { includeInferred: false });
-  const rumorTraffic = computeTraffic(graph, { includeInferred: true });
-  // own transactions this month or last (the current month is still being collected)
+  // today's snapshot: roads that have ended carry no traffic
   const thisMonth = monthOf(generatedAt);
+  const traffic = computeTraffic(graph, { includeInferred: false, month: thisMonth });
+  const rumorTraffic = computeTraffic(graph, { includeInferred: true, month: thisMonth });
+  // own transactions this month or last (the current month is still being collected)
   const recent = monthRange(TIMELINE_START, thisMonth).slice(-2);
   const selfActive = new Set(graph.data.nodes.filter((n) => recent.some((m) => (activity.tx.get(n.id)?.[m] ?? 0) > 0)).map((n) => n.id));
   const flags = computeFlags(graph, traffic, selfActive);

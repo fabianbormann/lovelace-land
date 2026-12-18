@@ -31,6 +31,7 @@ uses:
   - target: charli3
     relation: service
     confidence: verified
+    until: 2026-04
     evidence:
       - url: https://cdn.sundaeswap.finance/audits/mehen.pdf
         kind: docs
@@ -42,6 +43,12 @@ uses:
         retrieved: 2026-10-20
         note: 'NBX (co-issuer), 28 Mar 2025: "reserve values continuously verified by
           the decentralized oracle Charli3"'
+      - url: https://charli3.io/
+        kind: docs
+        retrieved: 2026-12-18
+        note: 'Charli3 "ceased operations in May 2026"; on-chain, USDM mints read
+          its C3RA/C3AS reference UTxO until April 2026 and a self-published
+          USDM_ORACLE UTxO from 8 May 2026 (see onchain note)'
 onchain:
   policies:
     - c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad

@@ -16,6 +16,20 @@ const act = (tx: Record<string, MonthCounts> = {}, commits: Record<string, Month
 });
 const timeline = (data: LoadedData, activity: Activity) => computeTimeline(buildGraph(data), activity, MONTHS);
 
+describe('ended roads', () => {
+  it('carry traffic only up to their last month', () => {
+    const data = makeData({
+      nodes: [node('app', 'products', [{ target: 'oracle', until: MONTHS[4] }]), node('oracle', 'oracles')],
+      customers: [customer('c', ['defi'], ['app'])],
+    });
+    const t = timeline(data, act({ c: every(9) }));
+    expect(t.edges[0].slice(4, 6)).toEqual([1, 0]);
+    const oracle = t.nodes.oracle.traffic;
+    expect(oracle.slice(0, 5)).toEqual([1, 1, 1, 1, 1]);
+    expect(oracle.slice(5)).toEqual(MONTHS.slice(5).map(() => 0));
+  });
+});
+
 describe('customer flow', () => {
   const nodes = [node('app', 'products', ['lib']), node('lib', 'sdks')];
 

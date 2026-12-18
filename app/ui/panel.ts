@@ -40,7 +40,7 @@ function relationItem(idx: WorldIndex, edge: WorldEdge, otherId: string, actions
       'div',
       { class: 'rel-head' },
       h('button', { type: 'button', onclick: undefined }, name),
-      h('span', { class: 'rel-meta' }, edge.relation ? `${RELATION_LABEL[edge.relation]} · ` : '', h('span', { class: `conf ${edge.confidence}` }, edge.confidence)),
+      h('span', { class: 'rel-meta' }, edge.relation ? `${RELATION_LABEL[edge.relation]} · ` : '', h('span', { class: `conf ${edge.confidence}` }, edge.confidence), edge.until ? ` · ended ${edge.until}` : ''),
     ),
     evidenceList(edge),
   );
@@ -229,7 +229,13 @@ export function renderPanel(root: HTMLElement, idx: WorldIndex, target: Target, 
   root.append(
     h('p', { class: 'eyebrow' }, 'Road'),
     h('h2', { tabindex: -1 }, `${from?.name ?? e.from} → ${to?.name ?? e.to}`),
-    h('div', { class: 'pills' }, e.relation ? h('span', { class: 'pill' }, RELATION_LABEL[e.relation]) : '', h('span', { class: `pill conf ${e.confidence}` }, e.confidence)),
+    h(
+      'div',
+      { class: 'pills' },
+      e.relation ? h('span', { class: 'pill' }, RELATION_LABEL[e.relation]) : '',
+      h('span', { class: `pill conf ${e.confidence}` }, e.confidence),
+      e.until ? h('span', { class: 'pill' }, `ended ${e.until}`) : '',
+    ),
     h(
       'div',
       { class: 'facts' },

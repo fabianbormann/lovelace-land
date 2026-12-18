@@ -9,6 +9,8 @@ export interface GraphEdge {
   relation?: Relation;
   confidence: Confidence;
   evidence: Evidence[];
+  /** last month the dependency held */
+  until?: string;
 }
 
 export interface Graph {
@@ -25,10 +27,10 @@ export function buildGraph(data: LoadedData): Graph {
   const edges: GraphEdge[] = [];
   for (const n of data.nodes)
     for (const u of n.uses)
-      edges.push({ id: edgeId(n.id, u.target), from: n.id, to: u.target, relation: u.relation, confidence: u.confidence, evidence: u.evidence });
+      edges.push({ id: edgeId(n.id, u.target), from: n.id, to: u.target, relation: u.relation, confidence: u.confidence, evidence: u.evidence, ...(u.until && { until: u.until }) });
   for (const c of data.customers)
     for (const u of c.uses)
-      edges.push({ id: edgeId(c.id, u.target), from: c.id, to: u.target, confidence: u.confidence, evidence: u.evidence });
+      edges.push({ id: edgeId(c.id, u.target), from: c.id, to: u.target, confidence: u.confidence, evidence: u.evidence, ...(u.until && { until: u.until }) });
   edges.sort((a, b) => cmp(a.id, b.id));
 
   const out = new Map<string, GraphEdge[]>();

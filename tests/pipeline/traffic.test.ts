@@ -83,4 +83,23 @@ describe('computeTraffic', () => {
     const g = buildGraph(makeData({ nodes: [node('alone', 'sdks')] }));
     expect(computeTraffic(g, DEFAULT).node.get('alone')).toBe(0);
   });
+
+  it('drops a road that ended before the given month, and everything only reached through it', () => {
+    const g = buildGraph(
+      makeData({
+        nodes: [node('app', 'products', ['lib', { target: 'oracle', until: '2026-04' }]), node('lib', 'sdks'), node('oracle', 'oracles', ['feed']), node('feed', 'core')],
+        customers: [customer('c', ['defi'], ['app'])],
+      }),
+    );
+    const before = computeTraffic(g, { ...DEFAULT, month: '2026-04' });
+    expect(before.node.get('oracle')).toBe(1);
+    expect(before.edge.get('app->oracle')).toBe(1);
+    const after = computeTraffic(g, { ...DEFAULT, month: '2026-05' });
+    expect(after.node.get('oracle')).toBe(0);
+    expect(after.node.get('feed')).toBe(0);
+    expect(after.edge.get('app->oracle')).toBe(0);
+    expect(after.node.get('lib')).toBe(1);
+    // without a month every road counts, as before
+    expect(computeTraffic(g, DEFAULT).node.get('oracle')).toBe(1);
+  });
 });

@@ -80,6 +80,8 @@ const usesFields = {
   target: slug,
   confidence: ConfidenceSchema,
   evidence: z.array(EvidenceSchema).min(1, 'needs at least one evidence entry'),
+  /** last month the dependency held (e.g. the target shut down or was replaced); after it the road carries no traffic */
+  until: YearMonthSchema.optional(),
 };
 export const NodeUsesSchema = z.object({ ...usesFields, relation: RelationSchema }).strict();
 export const CustomerUsesSchema = z.object(usesFields).strict();

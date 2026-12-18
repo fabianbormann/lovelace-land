@@ -28,6 +28,8 @@ export interface WorldEdge {
   relation?: Relation;
   confidence: Confidence;
   evidence: Evidence[];
+  /** last month the dependency held */
+  until?: string;
   traffic: number;
   trafficWithRumors: number;
   path: Pos[];
