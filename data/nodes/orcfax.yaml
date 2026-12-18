@@ -1,16 +1,19 @@
 id: orcfax
 name: Orcfax
 district: oracles
-description: Decentralized oracle that publishes signed "fact statements" (e.g.
+description: Decentralized oracle that published signed "fact statements" (e.g.
   currency exchange rates and Cardano native token prices) on Cardano for smart
   contracts to read as reference inputs, with a public explorer for each
-  published fact.
+  published fact. On 27 March 2026 it announced a transition in its operational
+  structure and leadership "due to a combination of market conditions and
+  funding shortfalls" (https://x.com/orcfax/status/2037540886821667102); its
+  fact-statement publishing stopped on 18 June 2026.
 maintainer: Orcfax
 links:
   website: https://orcfax.io
   repo: https://github.com/orcfax/publish
   docs: https://docs.orcfax.io
-status: active
+status: deprecated
 primarySector: null
 uses:
   - target: aiken
@@ -59,9 +62,16 @@ onchain:
     - d78ce124f4c3183782994a94f18701950e9d85f7bef303e7c77df459
     - e51a6cc459080aa690e32cccb20701dda601f604d5573dc8290c58a8
   source: https://docs.orcfax.io/deployments
-  note: v1 FSP 8793893b... and FS policy/validator 193ee652... (documented
+  note: 'v1 FSP 8793893b... and FS policy/validator 193ee652... (documented
     deployments page; FSP datum on-chain confirms the FS hash) plus 2023-24 v0
     scripts from Yaci Store dApp registry, CRFA and Eternl. Fact-statement
     publishing on the documented FS stops on 2026-06-18 and no newer deployment
-    is documented, so Sept 2026 = 0.
-lastVerified: 2026-10-20
+    is documented. Orcfax announced on X on 2026-03-27, after "four years of
+    focused R&D", a transition in its operational structure and leadership
+    because of market conditions and funding shortfalls
+    (https://x.com/orcfax/status/2037540886821667102), so the active window
+    ends in June 2026. Its website and status page still read as live.'
+active:
+  from: 2023-09
+  until: 2026-06
+lastVerified: 2026-12-18

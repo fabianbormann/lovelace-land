@@ -85,8 +85,11 @@ onchain:
     early June 2026 (last tx 2026-06-05); no mainnet addresses for the newer ODV
     pull oracle are published. Charli3 ceased operations in May 2026
     (https://charli3.io/, retrieved 2026-12-18: "Charli3 no longer operates
-    oracle feeds, runs nodes, or offers commercial services"), so the active
-    window ends with its last feed update in June 2026.'
+    oracle feeds, runs nodes, or offers commercial services"), and its X announcement of 2026-05-25
+    (https://x.com/Oraclecharli3/status/2058791920386875654) says "after 1,306+
+    days of continuous uptime of our ADA/USD price feed across 3 iterations,
+    we''ve decided to pause our services". So the active window ends with its
+    last feed update in June 2026.'
 active:
   from: 2021-09
   until: 2026-06
