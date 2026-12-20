@@ -1,0 +1,23 @@
+id: cip30-test-wallet
+name: CIP-30 Test Wallet
+district: dev-tooling
+description: Test wallet for Cardano dApps that injects a CIP-30 and CIP-95 wallet into Playwright tests and signs transactions, governance actions and messages without a wallet popup, so CI and coding agents can test wallet flows unattended.
+maintainer: Lichtstaub
+links:
+  repo: https://github.com/Lichtstaub/cip30-test-wallet
+  docs: https://github.com/Lichtstaub/cip30-test-wallet#readme
+packages:
+  - ecosystem: npm
+    name: cip30-test-wallet
+status: active
+primarySector: null
+uses:
+  - target: scalus
+    relation: library
+    confidence: verified
+    evidence:
+      - url: https://github.com/Lichtstaub/cip30-test-wallet/blob/main/package.json
+        kind: manifest
+        retrieved: 2026-12-20
+        note: '"scalus": "^1.3.0"'
+lastVerified: 2026-12-20
