@@ -1,0 +1,28 @@
+id: dreptalk-dreps
+name: DReps voting with rationales on DRepTalk
+type: segment
+sectors: [ governance ]
+stage: production
+description: DReps who vote on governance actions through dreptalk.com and publish
+  their vote rationale there, so each vote on chain links to a rationale document
+  hosted at dreptalk.com.
+metric:
+  label: DReps with on-chain votes whose rationale is hosted at dreptalk.com (353 votes)
+  value: "39"
+  source: https://api.koios.rest/api/v1/vote_list?meta_url=like.*dreptalk.com*&select=voter_id,block_time,meta_url
+  retrieved: 2026-12-20
+uses:
+  - target: dreptalk
+    confidence: verified
+    evidence:
+      - url: https://dreptalk.com/help/writing-a-vote-rationale/
+        kind: docs
+        retrieved: 2026-12-20
+        note: '"What your vote records on-chain is a link to the document and a
+          fingerprint (a hash) of its exact contents. DRepTalk hosts the document".
+          Koios vote_list filtered on meta_url dreptalk.com returns 353 mainnet
+          DRep votes from 39 DReps, June to December 2026.'
+active:
+  from: 2026-06
+  confirmed: "2026-12"
+lastVerified: 2026-12-20
